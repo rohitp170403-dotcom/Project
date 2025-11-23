@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ready-Made Academic & IT Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .category-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .category-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .project-count {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #667eea;
+            margin-top: 0.5rem;
+        }
+
+        /* Project List */
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-item {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-item h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .project-item > p {
+            flex-grow: 1;
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .project-item .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #667eea;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #bbb;
+        }
+
+        /* Hidden sections */
+        .hidden {
+            display: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #667eea;
+                padding: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        #formMessage {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">ProjectHub</div>
+            <ul id="navMenu">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('categories')">Categories</a></li>
+                <li><a href="#" onclick="showSection('about')">About</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="hero">
+            <h1>Get Ready-Made Academic & IT Projects</h1>
+            <p>Complete solutions for your final year, mini projects, and academic requirements</p>
+            <a href="#" onclick="showSection('categories')" class="btn">Explore Projects</a>
+            <a href="#" onclick="showSection('contact')" class="btn btn-secondary">Contact Us</a>
+        </div>
+        
+        <div class="container">
+            <h2 class="section-title">What We Offer</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <h3>🎓 Final Year Projects</h3>
+                    <p>Complete final year project solutions with documentation, source code, and presentation materials.</p>
+                </div>
+                <div class="category-card">
+                    <h3>💻 Mini Projects</h3>
+                    <p>Ready-to-use mini projects perfect for semester submissions and practical learning.</p>
+                </div>
+                <div class="category-card">
+                    <h3>🤖 AI/ML Projects</h3>
+                    <p>Cutting-edge artificial intelligence and machine learning project implementations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('home')" class="back-btn">← Back to Home</a>
+            <h2 class="section-title">Project Categories</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="showProjects('ml')">
+                    <h3>🤖 Machine Learning</h3>
+                    <p>Advanced ML algorithms, predictive models, and data-driven solutions.</p>
+                    <span class="project-count">7 Projects</span>
+                </div>
+                <div class="category-card" onclick="showProjects('ds')">
+                    <h3>📊 Data Science</h3>
+                    <p>Data analysis, visualization, and business intelligence projects.</p>
+                    <span class="project-count">4 Projects</span>
+                </div>
+                <div class="category-card" onclick="showProjects('web')">
+                    <h3>🌐 Web Development</h3>
+                    <p>Full-stack web applications with modern frameworks and technologies.</p>
+                    <span class="project-count">6 Projects</span>
+                </div>
+                <div class="category-card" onclick="showProjects('android')">
+                    <h3>📱 Android Apps</h3>
+                    <p>Native Android applications with intuitive UI and powerful features.</p>
+                    <span class="project-count">3 Projects</span>
+                </div>
+                <div class="category-card" onclick="showProjects('ai')">
+                    <h3>🧠 AI Projects</h3>
+                    <p>Artificial intelligence solutions including NLP, computer vision, and more.</p>
+                    <span class="project-count">7 Projects</span>
+                </div>
+                <div class="category-card" onclick="showProjects('mini')">
+                    <h3>⚡ Mini Projects</h3>
+                    <p>Quick implementation projects perfect for learning and semester work.</p>
+                    <span class="project-count">5 Projects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Machine Learning Projects -->
+    <section id="projects-ml" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('categories')" class="back-btn">← Back to Categories</a>
+            <h2 class="section-title">Machine Learning Projects</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>Predictive Healthcare System</h3>
+                    <p>An ML-based system that predicts the likelihood of diseases using patient health data and medical history. It supports preprocessing, multiple algorithms, and real-time prediction.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Flask</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Stock Price Prediction</h3>
+                    <p>A deep learning–based model to predict stock market trends using historical stock data and sentiment analysis.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">LSTM</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Matplotlib</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Credit Card Fraud Detection</h3>
+                    <p>A machine learning model that detects fraudulent transactions using anomaly detection and classification algorithms.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Random Forest</span>
+                        <span class="tech-tag">XGBoost</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Heart Disease Prediction</h3>
+                    <p>Predicts heart attack possibilities based on medical parameters such as BP, cholesterol, glucose levels, etc.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Logistic Regression</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Diabetes Detection System</h3>
+                    <p>ML model that analyzes patient health data to classify whether a person is diabetic or not.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">SVM</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>House Price Prediction</h3>
+                    <p>Regression-based ML model for predicting property prices using location, size, and features.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Linear Regression</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Fake News Detection</h3>
+                    <p>Classifies news articles as real or fake using NLP-based text classification.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">TF-IDF</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Science Projects -->
+    <section id="projects-ds" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('categories')" class="back-btn">← Back to Categories</a>
+            <h2 class="section-title">Data Science Projects</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>IPL Data Analysis Dashboard</h3>
+                    <p>Interactive dashboard analyzing player stats, team performance, runs, wickets, toss decisions, and match outcomes.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">Tableau</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Sales Data Forecasting</h3>
+                    <p>Data analytics solution to forecast future sales using statistical and ML models.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">ARIMA</span>
+                        <span class="tech-tag">Statsmodels</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Customer Segmentation</h3>
+                    <p>Cluster customers based on buying behavior to improve targeting and marketing strategies.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">K-Means</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Netflix Data Analysis</h3>
+                    <p>Data visualization and insights from Netflix titles, genres, countries, and trends.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">Seaborn</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Development Projects -->
+    <section id="projects-web" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('categories')" class="back-btn">← Back to Categories</a>
+            <h2 class="section-title">Web Development Projects</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>Farming Rental App</h3>
+                    <p>A Java-based platform for renting, listing, and selling farming equipment between owners and farmers. Includes booking, verification, search, and feedback.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">JSP</span>
+                        <span class="tech-tag">Servlet</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Job Portal</h3>
+                    <p>A full-stack job platform connecting students with recruiters for job/internship opportunities. Includes role-based login and applications tracking.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React.js</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Food Ordering App (Frontend)</h3>
+                    <p>A React-based responsive front-end app for browsing restaurant menu items and placing online orders.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React.js</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">CSS</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Event Scheduler System</h3>
+                    <p>A web app for adding, updating, deleting, and scheduling events with reminders and searchable events list.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">SQLite</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Legal Advisory Chatbot Website</h3>
+                    <p>Flask-based website where users can ask legal queries related to IPC, CrPC, Constitution etc.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">FAISS</span>
+                        <span class="tech-tag">LangChain</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Student Learning Chatbot Website</h3>
+                    <p>A website for students to learn Indian laws in simple English using a chatbot.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Embeddings</span>
+                        <span class="tech-tag">FAISS</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Android Projects -->
+    <section id="projects-android" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('categories')" class="back-btn">← Back to Categories</a>
+            <h2 class="section-title">Android App Projects</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>Notes App</h3>
+                    <p>Simple note-taking app with add, edit, delete, and categorize features.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Android Studio</span>
+                        <span class="tech-tag">SQLite</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Expense Tracker App</h3>
+                    <p>Tracks daily expenses and provides monthly analytics.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Android Studio</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Fitness Tracker App</h3>
+                    <p>Tracks user steps, calories, and workout history.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Android API</span>
+                        <span class="tech-tag">Android Studio</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Projects -->
+    <section id="projects-ai" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('categories')" class="back-btn">← Back to Categories</a>
+            <h2 class="section-title">AI Projects</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>Legal Document Summarizer AI</h3>
+                    <p>AI tool that converts large legal documents into short, readable summaries using NLP.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Transformers</span>
+                        <span class="tech-tag">LangChain</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Constitution AI Chatbot</h3>
+                    <p>A chatbot built using Indian Constitution articles and sections stored in a vector database.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">FAISS</span>
+                        <span class="tech-tag">Embeddings</span>
+                        <span class="tech-tag">Flask</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>AI Calling Agent</h3>
+                    <p>A voice bot capable of making human-like calls using STT, TTS, and LLMs.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Speech Recognition</span>
+                        <span class="tech-tag">TTS</span>
+                        <span class="tech-tag">NLP</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>AI Crop Doctor</h3>
+                    <p>AI system for plant disease detection, crop recommendation, weather insights, and fertilizer suggestions.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">CNN</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">OpenCV</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Face Verification System (Siamese Network)</h3>
+                    <p>One-shot learning–based face authentication tool for women's safety zones.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">Siamese Network</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Ghibli-Style Image Converter</h3>
+                    <p>AI model that converts real photos into Studio Ghibli–style artwork.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Deep Learning</span>
+                        <span class="tech-tag">GANs</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Live Conversation Meme Generator</h3>
+                    <p>AI app listens to multi-person conversation, detects topics, and generates memes automatically.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">ASR</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Memes DB</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mini Projects -->
+    <section id="projects-mini" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('categories')" class="back-btn">← Back to Categories</a>
+            <h2 class="section-title">Mini Projects</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>QR Code Attendance System</h3>
+                    <p>Digital attendance tracking system using QR codes for quick and contactless student/employee attendance management.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">SQLite</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Bloom Filter Implementation</h3>
+                    <p>Probabilistic data structure to check set membership efficiently.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Weather App</h3>
+                    <p>Fetches live weather data using an API and displays current weather conditions.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">API</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>Calculator App</h3>
+                    <p>Simple calculator with user-friendly UI for basic arithmetic operations.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+
+                <div class="project-item">
+                    <h3>QR Code Generator</h3>
+                    <p>Generates QR codes from user input text or URLs instantly.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                    </div>
+                    <a href="#" onclick="showSection('contact')" class="btn">Contact for Pricing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('home')" class="back-btn">← Back to Home</a>
+            <h2 class="section-title">About Us</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem;">
+                    We are a dedicated team of experienced developers and academic professionals specializing in providing high-quality, ready-made project solutions for students and professionals.
+                </p>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <h3>🎯 Our Mission</h3>
+                        <p>To help students and professionals achieve their academic and career goals with top-notch project solutions.</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>💡 Our Expertise</h3>
+                        <p>Specializing in Machine Learning, AI, Web Development, Android Apps, and Data Science projects.</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>✅ Quality Assurance</h3>
+                        <p>All projects come with complete documentation, source code, and implementation guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section hidden">
+        <div class="container">
+            <a href="#" onclick="showSection('home')" class="back-btn">← Back to Home</a>
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="contact-form">
+                <h3 style="text-align: center; margin-bottom: 1.5rem;">Send us a Message</h3>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem;">Fill out the form below and we'll get back to you as soon as possible.</p>
+                
+                <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                    <input type="hidden" name="access_key" value="875b618c-5f86-428a-8ceb-bf03f00113a2">
+                    <input type="hidden" name="subject" value="New Project Inquiry from Website">
+                    <input type="hidden" name="from_name" value="ProjectHub Website">
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Mobile Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+91 XXXXXXXXXX" pattern="[0-9+\s\-()]+">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project">Project Category</label>
+                        <select id="project" name="project_category">
+                            <option value="">Select a category</option>
+                            <option value="Machine Learning">Machine Learning</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Android Apps">Android Apps</option>
+                            <option value="AI Projects">AI Projects</option>
+                            <option value="Mini Projects">Mini Projects</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message / Project Requirements *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your project requirements, deadline, and any specific features you need..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Send Message</button>
+                    
+                    <div id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ProjectHub</h3>
+                <p>Your trusted source for ready-made academic and IT projects.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('categories')">Categories</a>
+                <a href="#" onclick="showSection('about')">About Us</a>
+                <a href="#" onclick="showSection('contact')">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Project Categories</h3>
+                <a href="#" onclick="showProjects('ml')">Machine Learning</a>
+                <a href="#" onclick="showProjects('ds')">Data Science</a>
+                <a href="#" onclick="showProjects('web')">Web Development</a>
+                <a href="#" onclick="showProjects('ai')">AI Projects</a>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" style="color: #E4405F;">📷</a>
+                    <a href="#" style="color: #25D366;">💬</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ProjectHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Show specific project category
+        function showProjects(category) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            const projectSection = document.getElementById('projects-' + category);
+            if (projectSection) {
+                projectSection.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Web3Forms submission handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.textContent = 'Sending...';
+                    submitBtn.disabled = true;
+                    
+                    const formData = new FormData(contactForm);
+                    
+                    try {
+                        const response = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (data.success) {
+                            formMessage.style.display = 'block';
+                            formMessage.style.background = '#d4edda';
+                            formMessage.style.color = '#155724';
+                            formMessage.style.border = '1px solid #c3e6cb';
+                            formMessage.textContent = '✅ Thank you! Your message has been sent successfully. We will contact you soon.';
+                            contactForm.reset();
+                        } else {
+                            throw new Error('Form submission failed');
+                        }
+                    } catch (error) {
+                        formMessage.style.display = 'block';
+                        formMessage.style.background = '#f8d7da';
+                        formMessage.style.color = '#721c24';
+                        formMessage.style.border = '1px solid #f5c6cb';
+                        formMessage.textContent = '❌ Oops! Something went wrong. Please try again or contact us directly.';
+                    } finally {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const navMenu = document.getElementById('navMenu');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Add animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                    }
+                });
+            }, observerOptions);
+
+            const cards = document.querySelectorAll('.category-card, .project-item');
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
